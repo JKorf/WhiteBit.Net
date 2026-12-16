@@ -39,7 +39,7 @@ namespace WhiteBit.Net.Clients.V4Api
     {
         #region fields
 
-        private readonly WhiteBitSocketClientV4SharedApi _sharedApi;
+        private readonly Lazy<WhiteBitSocketClientV4SharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new WhiteBitSocketOptions ClientOptions => (WhiteBitSocketOptions)base.ClientOptions;
@@ -61,7 +61,7 @@ namespace WhiteBit.Net.Clients.V4Api
 
             KeepAliveInterval = TimeSpan.Zero; // Server doesn't correctly respond to ping frames
 
-            _sharedApi = new WhiteBitSocketClientV4SharedApi(this);
+            _sharedApi = new(() => new WhiteBitSocketClientV4SharedApi(this));
 
             RegisterPeriodicQuery(
                 "Ping",
@@ -907,9 +907,9 @@ namespace WhiteBit.Net.Clients.V4Api
         }
 
         /// <inheritdoc />
-        public IWhiteBitSocketClientV4ApiShared SharedClient => _sharedApi;
+        public IWhiteBitSocketClientV4ApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public IWhiteBitSocketClientV4SharedApi SharedApi => _sharedApi;
+        public IWhiteBitSocketClientV4SharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverDate = null)
