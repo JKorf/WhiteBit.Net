@@ -26,7 +26,7 @@ namespace WhiteBit.Net.Clients.V4Api
     internal partial class WhiteBitRestClientV4Api : RestApiClient<WhiteBitEnvironment, WhiteBitAuthenticationProvider, WhiteBitCredentials>, IWhiteBitRestClientV4Api
     {
         #region fields 
-        private readonly WhiteBitRestClientV4SharedApi _sharedApi;
+        private readonly Lazy<WhiteBitRestClientV4SharedApi> _sharedApi;
 
         /// <inheritdoc />
         public new WhiteBitRestOptions ClientOptions => (WhiteBitRestOptions)base.ClientOptions;
@@ -66,7 +66,7 @@ namespace WhiteBit.Net.Clients.V4Api
             Trading = new WhiteBitRestClientV4ApiTrading(_logger, this);
             CollateralTrading = new WhiteBitRestClientV4ApiCollateralTrading(_logger, this);
 
-            _sharedApi = new WhiteBitRestClientV4SharedApi(this);
+            _sharedApi = new(() => new WhiteBitRestClientV4SharedApi(this));
 
         }
         #endregion
@@ -102,9 +102,9 @@ namespace WhiteBit.Net.Clients.V4Api
             => WhiteBitExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverDate);
 
         /// <inheritdoc />
-        public IWhiteBitRestClientV4ApiShared SharedClient => _sharedApi;
+        public IWhiteBitRestClientV4ApiShared SharedClient => _sharedApi.Value;
         /// <inheritdoc />
-        public IWhiteBitRestClientV4SharedApi SharedApi => _sharedApi;
+        public IWhiteBitRestClientV4SharedApi SharedApi => _sharedApi.Value;
 
     }
 }

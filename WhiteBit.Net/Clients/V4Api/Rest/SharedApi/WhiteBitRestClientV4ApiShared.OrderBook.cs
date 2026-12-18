@@ -30,7 +30,7 @@ namespace WhiteBit.Net.Clients.V4Api
 
             var result = await _api.ExchangeData.GetOrderBookAsync(
                 request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit,
+                limit: request.Limit ?? 100,
                 ct: ct).ConfigureAwait(false);
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);

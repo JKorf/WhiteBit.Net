@@ -56,7 +56,8 @@ namespace WhiteBit.Net.Clients.V4Api
                 EditFuturesOrderOptions,
                 EditFuturesOrderByClientOrderIdOptions,
                 CancelFuturesOrderOptions,
-                CancelFuturesOrderByClientOrderIdOptions
+                CancelFuturesOrderByClientOrderIdOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

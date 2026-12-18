@@ -42,7 +42,8 @@ namespace WhiteBit.Net.Interfaces.Clients.V4Api
         IEditFuturesOrderSocket,
         IEditFuturesOrderByClientOrderIdSocket,
         ICancelFuturesOrderSocket,
-        ICancelFuturesOrderByClientOrderIdSocket
+        ICancelFuturesOrderByClientOrderIdSocket,
+        ISubscribeIncrementalOrderBookSocket
     {
 
     }
