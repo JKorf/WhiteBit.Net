@@ -79,10 +79,15 @@ namespace WhiteBit.Net.Clients.V4Api
         }
         #endregion
 
-        private readonly HashSet<string> _preventMultipleSubscriptions = ["trades", "lastprice", "market", "bookTicker", "candles_update", "premiumIndex"];
+        private readonly HashSet<string> _preventMultipleSubscriptions = [
+            "trades", "lastprice", "market", "bookTicker", "candles_update", "premiumIndex",
+            "ordersPending", "otoOrdersPending", "ordersExecuted", "deals", "balanceSpot", "balanceMargin",
+            "positionsMargin", "borrowsMargin", "positionsAccountMargin", "borrowsAccountMargin", "ADLQuantile"];
         protected override bool RouteIsCompatible(string route1, string route2)
         {
-            // Prevent multiple trade, ticker, etc subscriptions on the same connection
+            // Prevent multiple trade, ticker, order, balance etc subscriptions on the same connection, the server keeps one
+            // subscription per channel on a connection and a new subscribe replaces the symbol list of the previous one.
+            // Only the depth channel can add symbols to an existing subscription.
             // Allow different subscription types
             foreach(var item in _preventMultipleSubscriptions)
             {
