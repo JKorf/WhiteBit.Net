@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http.Headers;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 
 namespace WhiteBit.Net.Clients.MessageHandlers
@@ -37,12 +38,8 @@ namespace WhiteBit.Net.Clients.MessageHandlers
 
             var hasErrorsProp = document.RootElement.TryGetProperty("errors", out var errorsProp);
             Dictionary<string, string[]>? errors = null;
-#pragma warning disable IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
             if (hasErrorsProp && errorsProp.ValueKind == JsonValueKind.Object)
-                errors = errorsProp.Deserialize<Dictionary<string, string[]>>(Options);
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning restore IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
+                errors = errorsProp.Deserialize<Dictionary<string, string[]>>((JsonTypeInfo<Dictionary<string, string[]>>)Options.GetTypeInfo(typeof(Dictionary<string, string[]>)));
             if (errors == null || !errors.Any())
             {
                 if (msg == null)
